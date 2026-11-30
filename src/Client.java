@@ -20,9 +20,9 @@ public class Client {
     private JRadioButton choicesButtonAccountButton;
     private JLabel logoHistory;
     private JTable tableHistory;
-    private JButton SORTButton;
-    private JButton DATEButton;
-    private JButton ASCENDINGButton;
+    private JButton buttonSort;
+    private JButton buttonDate;
+    private JButton buttonOrder;
     private JButton buttonBook;
 
     static void main(String[] args) {
@@ -36,54 +36,27 @@ public class Client {
         frame.setVisible(true);
 
         // STARTING FROM HERE, SETS THE ICONS FOR CAR, MOTORSCYLE, CASH, AND ACCOUNT BALANCE
-
-        URL location = Client.class.getResource("/src/images/EURideLogo.png");
-        ImageIcon icon = new ImageIcon(location);
-        Image logo = icon.getImage().getScaledInstance(150,150, Image.SCALE_SMOOTH);
-
-
-        client.logo.setIcon(new ImageIcon(logo));
+        client.logo.setIcon(new ImageIcon(client.getImage("/src/images/EURideLogo.png",150,150)));
         client.logo.setText("");
         client.logo.setOpaque(false);
 
-
-        URL location2 = Client.class.getResource("/src/images/Vector.png");
-        ImageIcon icon2 = new ImageIcon(location2);
-        Image iconMotorcycle = icon2.getImage().getScaledInstance(39,31, Image.SCALE_SMOOTH);
-
-
-        client.iconMotorcyle.setIcon(new ImageIcon(iconMotorcycle));
+        client.iconMotorcyle.setIcon(new ImageIcon(client.getImage("/src/images/Motor.png", 39,31)));
         client.iconMotorcyle.setText("");
         client.iconMotorcyle.setOpaque(false);
 
-
-        URL locatio3 = Client.class.getResource("/src/images/Car.png");
-        ImageIcon icon3 = new ImageIcon(locatio3);
-        Image iconCar = icon3.getImage().getScaledInstance(39,31, Image.SCALE_SMOOTH);
-
-        client.iconCar.setIcon(new ImageIcon(iconCar));
+        client.iconCar.setIcon(new ImageIcon(client.getImage("/src/images/Car.png",39,31)));
         client.iconCar.setText("");
         client.iconCar.setOpaque(false);
 
-
-        URL locatio4 = Client.class.getResource("/src/images/cash.png");
-        ImageIcon icon4 = new ImageIcon(locatio4);
-        Image iconCash = icon4.getImage().getScaledInstance(39,31, Image.SCALE_SMOOTH);
-
-        client.iconCash.setIcon(new ImageIcon(iconCash));
+        client.iconCash.setIcon(new ImageIcon(client.getImage("/src/images/cash.png", 39, 31)));
         client.iconCash.setText("");
         client.iconCash.setOpaque(false);
 
-
-        URL locatio5 = Client.class.getResource("/src/images/AccountBalance.png");
-        ImageIcon icon5 = new ImageIcon(locatio5);
-        Image iconAccountBalance = icon5.getImage().getScaledInstance(39,31, Image.SCALE_SMOOTH);
-
-        client.iconAccountBalance.setIcon(new ImageIcon(iconAccountBalance));
+        client.iconAccountBalance.setIcon(new ImageIcon(client.getImage("/src/images/AccountBalance.png",39,31)));
         client.iconAccountBalance.setText("");
         client.iconAccountBalance.setOpaque(false);
 
-        client.logoHistory.setIcon(new ImageIcon(logo));
+        client.logoHistory.setIcon(new ImageIcon(client.getImage("/src/images/EURideLogo.png",150,150)));
         client.logoHistory.setText("");
         client.logoHistory.setOpaque(false);
 
@@ -123,48 +96,30 @@ public class Client {
 
         // SETS THE ICON FOR EACH TAB
 
-        URL rideLocation = Client.class.getResource("/src/images/Ride.png");
-        ImageIcon icon6 = new ImageIcon(rideLocation);
-        Image rideIcon = icon6.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
-
-        client.tabPanelClient.setIconAt(0, new ImageIcon(rideIcon));
+        client.tabPanelClient.setIconAt(0, new ImageIcon(client.getImage("/src/images/Ride.png",24,24)));
         client.tabPanelClient.setTitleAt(0, "");
 
-        URL historyLocation = Client.class.getResource("/src/images/History.png");
-        ImageIcon icon7 = new ImageIcon(historyLocation);
-        Image historyIcon = icon7.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
-
-        client.tabPanelClient.setIconAt(1, new ImageIcon(historyIcon));
+        client.tabPanelClient.setIconAt(1, new ImageIcon(client.getImage("/src/images/History.png",24,24)));
         client.tabPanelClient.setTitleAt(1, "");
 
-        URL profileLocation = Client.class.getResource("/src/images/Profile.png");
-        ImageIcon icon8 = new ImageIcon(profileLocation);
-        Image profileIcon = icon8.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
-
-        client.tabPanelClient.setIconAt(2, new ImageIcon(profileIcon));
+        client.tabPanelClient.setIconAt(2, new ImageIcon(client.getImage("/src/images/Profile.png",24,24)));
         client.tabPanelClient.setTitleAt(2, "");
 
-        URL settingLocation = Client.class.getResource("/src/images/Setting.png");
-        ImageIcon icon9 = new ImageIcon(settingLocation);
-        Image settingIcon = icon9.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
-
-        client.tabPanelClient.setIconAt(3, new ImageIcon(settingIcon));
+        client.tabPanelClient.setIconAt(3, new ImageIcon(client.getImage("/src/images/Setting.png",24,24)));
         client.tabPanelClient.setTitleAt(3, "");
 
-
-        /*
-        client.tabPanelClient.setIconAt(1,
-                new ImageIcon(Client.class.getClass().getResource("/src/images/History.png")));
-
-        client.tabPanelClient.setIconAt(2,
-                new ImageIcon(Client.class.getClass().getResource("/src/images/Profile.png")));
-
-        client.tabPanelClient.setIconAt(3,
-                new ImageIcon(Client.class.getClass().getResource("/src/images/Setting.png")));
-         */
-
-
     }
+
+
+    public Image getImage(String path, int width, int height) {
+        URL location = Client.class.getResource(path);
+        ImageIcon icon = new ImageIcon(location);
+        Image image = icon.getImage().getScaledInstance(width,height, Image.SCALE_SMOOTH);
+        return image;
+    }
+
+
+
 
 
 

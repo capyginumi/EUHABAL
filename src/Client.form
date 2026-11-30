@@ -285,7 +285,7 @@
                 <properties/>
                 <border type="none"/>
                 <children>
-                  <component id="fe941" class="javax.swing.JButton" binding="SORTButton" default-binding="true">
+                  <component id="fe941" class="javax.swing.JButton" binding="buttonSort">
                     <constraints>
                       <grid row="0" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                     </constraints>
@@ -293,7 +293,7 @@
                       <text value="SORT"/>
                     </properties>
                   </component>
-                  <component id="cf3a5" class="javax.swing.JButton" binding="DATEButton" default-binding="true">
+                  <component id="cf3a5" class="javax.swing.JButton" binding="buttonDate">
                     <constraints>
                       <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                     </constraints>
@@ -301,7 +301,7 @@
                       <text value="DATE"/>
                     </properties>
                   </component>
-                  <component id="fe481" class="javax.swing.JButton" binding="ASCENDINGButton" default-binding="true">
+                  <component id="fe481" class="javax.swing.JButton" binding="buttonOrder">
                     <constraints>
                       <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                     </constraints>
