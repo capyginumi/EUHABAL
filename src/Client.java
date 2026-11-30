@@ -2,7 +2,6 @@ package src;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
 import java.awt.*;
 import java.net.URL;
 
@@ -21,6 +20,10 @@ public class Client {
     private JRadioButton choicesButtonAccountButton;
     private JLabel logoHistory;
     private JTable tableHistory;
+    private JButton SORTButton;
+    private JButton DATEButton;
+    private JButton ASCENDINGButton;
+    private JButton buttonBook;
 
     static void main(String[] args) {
 
@@ -117,6 +120,49 @@ public class Client {
         });
 
         client.tableHistory.setModel(model);
+
+        // SETS THE ICON FOR EACH TAB
+
+        URL rideLocation = Client.class.getResource("/src/images/Ride.png");
+        ImageIcon icon6 = new ImageIcon(rideLocation);
+        Image rideIcon = icon6.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
+
+        client.tabPanelClient.setIconAt(0, new ImageIcon(rideIcon));
+        client.tabPanelClient.setTitleAt(0, "");
+
+        URL historyLocation = Client.class.getResource("/src/images/History.png");
+        ImageIcon icon7 = new ImageIcon(historyLocation);
+        Image historyIcon = icon7.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
+
+        client.tabPanelClient.setIconAt(1, new ImageIcon(historyIcon));
+        client.tabPanelClient.setTitleAt(1, "");
+
+        URL profileLocation = Client.class.getResource("/src/images/Profile.png");
+        ImageIcon icon8 = new ImageIcon(profileLocation);
+        Image profileIcon = icon8.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
+
+        client.tabPanelClient.setIconAt(2, new ImageIcon(profileIcon));
+        client.tabPanelClient.setTitleAt(2, "");
+
+        URL settingLocation = Client.class.getResource("/src/images/Setting.png");
+        ImageIcon icon9 = new ImageIcon(settingLocation);
+        Image settingIcon = icon9.getImage().getScaledInstance(24,24, Image.SCALE_SMOOTH);
+
+        client.tabPanelClient.setIconAt(3, new ImageIcon(settingIcon));
+        client.tabPanelClient.setTitleAt(3, "");
+
+
+        /*
+        client.tabPanelClient.setIconAt(1,
+                new ImageIcon(Client.class.getClass().getResource("/src/images/History.png")));
+
+        client.tabPanelClient.setIconAt(2,
+                new ImageIcon(Client.class.getClass().getResource("/src/images/Profile.png")));
+
+        client.tabPanelClient.setIconAt(3,
+                new ImageIcon(Client.class.getClass().getResource("/src/images/Setting.png")));
+         */
+
 
     }
 

@@ -9,7 +9,7 @@ public class Authentication {
     private JLabel logo;
     private JTextField inputUsername;
     private JTextField inputPassword;
-    private JButton LOGINButton;
+    private JButton buttonLogIn;
     private JLabel iconUsername;
     private JLabel iconPassword;
 
