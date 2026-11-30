@@ -1,9 +1,13 @@
-package src;
+package src.client;
+
+import src.database.Database;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class Client {
     private JPanel panelClient;
@@ -108,8 +112,18 @@ public class Client {
         client.tabPanelClient.setIconAt(3, new ImageIcon(client.getImage("/src/images/Setting.png",24,24)));
         client.tabPanelClient.setTitleAt(3, "");
 
-    }
+        try {
+            Connection connection = Database.getConnection();
 
+            System.out.println("DATABASE CONNECTED!");
+
+            connection.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
 
     public Image getImage(String path, int width, int height) {
         URL location = Client.class.getResource(path);
@@ -117,8 +131,6 @@ public class Client {
         Image image = icon.getImage().getScaledInstance(width,height, Image.SCALE_SMOOTH);
         return image;
     }
-
-
 
 
 
